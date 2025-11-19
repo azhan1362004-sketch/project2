@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Azhan — Internship Info Form</title>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" as="style" onload="this.rel='stylesheet'">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#6ee7b7;
+      --accent-2:#60a5fa;
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      --maxw:900px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1000px 400px at 10% 10%, rgba(96,165,250,0.06), transparent),
+                  linear-gradient(180deg, #081227 0%, #07101a 100%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:40px 20px;
+      display:flex;
+      justify-content:center;
+    }
+    .wrap{width:100%;max-width:var(--maxw);display:grid;grid-template-columns:380px 1fr;gap:24px;align-items:start}
+    @media(max-width:900px){ .wrap{grid-template-columns:1fr} .hero{order:2} }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.04);
+      padding:22px;border-radius:var(--radius);
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+      backdrop-filter: blur(6px);
+    }
+    .hero{
+      padding:22px;
+    }
+    .logo{
+      display:flex;gap:12px;align-items:center;margin-bottom:12px;
+    }
+    .logo .dot{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:#021121;font-size:18px}
+    h1{margin:0;font-size:20px}
+    p.lead{color:var(--muted);margin-top:6px;font-size:13px}
+    .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+    .pill{background:var(--glass);padding:8px 10px;border-radius:999px;font-size:13px;color:var(--muted);border:1px solid rgba(255,255,255,0.02)}
+    .previewCard{margin-top:14px;padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent);border:1px solid rgba(255,255,255,0.03)}
+    .formCard{padding:20px;}
+    label{display:block;font-size:13px;color:#cfe6ff;margin-bottom:6px;font-weight:600}
+    input, select, textarea{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--muted);outline:none;font-size:14px}
+    input:focus, select:focus, textarea:focus{box-shadow:0 6px 18px rgba(96,165,250,0.06);border-color:rgba(96,165,250,0.18);color:#eaf6ff}
+    textarea{min-height:86px;resize:vertical}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .full{grid-column:1/3}
+    .actions{display:flex;gap:10px;align-items:center;margin-top:12px}
+    .btn{background:linear-gradient(90deg,var(--accent),var(--accent-2));border:none;color:#022; padding:11px 14px;border-radius:10px;font-weight:700;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);font-weight:600}
+    .note{font-size:12px;color:var(--muted);margin-top:10px}
+    .tableWrap{margin-top:14px;overflow:auto;border-radius:10px}
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    th,td{padding:10px;border-bottom:1px solid rgba(255,255,255,0.02);text-align:left;color:var(--muted)}
+    th{color:#9ecbff;font-weight:700;font-size:12px}
+    .small{font-size:12px;color:var(--muted)}
+    .center{display:flex;align-items:center;gap:8px}
+    .sublabel{font-size:12px;color:var(--muted);margin-top:6px}
+    .footer{margin-top:18px;font-size:12px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card hero">
+      <div class="logo">
+        <div class="dot">A</div>
+        <div>
+          <h1>Azhan's Internship Form</h1>
+          <p class="lead">Simple, modern form to collect basic intern info — responsive & easy to use.</p>
+        </div>
+      </div>
+
+      <div class="meta">
+        <div class="pill">No backend — saved locally</div>
+        <div class="pill">CSV export</div>
+        <div class="pill">Mobile friendly</div>
+      </div>
+
+      <div class="previewCard">
+        <div class="center"><strong class="small">How it works:</strong><span class="sublabel">Fill the form → data saves to your browser → download CSV to share</span></div>
+        <div class="tableWrap" style="margin-top:12px">
+          <table aria-hidden="true">
+            <thead><tr><th>Name</th><th>Phone</th><th>Email</th></tr></thead>
+            <tbody id="previewBody">
+            </tbody>
+          </table>
+        </div>
+        <div class="footer">Tip: Add a sample submission and download CSV to attach with internship application.</div>
+      </div>
+    </div>
+
+    <div class="card formCard">
+      <form id="form" autocomplete="on" onsubmit="handleSubmit(event)">
+        <div class="grid">
+          <div>
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" placeholder="e.g. Azhan Ahmad" required>
+          </div>
+          <div>
+            <label for="phone">Mobile number</label>
+            <input id="phone" name="phone" type="tel" placeholder="+91 98xxxxxx" pattern="\+?\d{10,15}" required>
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@mail.com" required>
+          </div>
+          <div>
+            <label for="age">Age</label>
+            <input id="age" name="age" type="number" min="14" max="120" placeholder="Your age" required>
+          </div>
+          <div>
+            <label for="dob">Date of birth</label>
+            <input id="dob" name="dob" type="date" required>
+          </div>
+          <div>
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender" required>
+              <option value="">Select gender</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="full">
+            <label for="address">Address</label>
+            <textarea id="address" name="address" placeholder="Street, City, State, PIN" required></textarea>
+          </div>
+
+          <div>
+            <label for="college">College / Organization</label>
+            <input id="college" name="college" type="text" placeholder="Technocrats Institute of Technology">
+          </div>
+
+          <div>
+            <label for="field">Field of interest</label>
+            <input id="field" name="field" type="text" placeholder="e.g. Data Science, Web Dev">
+          </div>
+
+          <div class="full">
+            <label for="note">Anything to add (optional)</label>
+            <textarea id="note" name="note" placeholder="Short note..."></textarea>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" type="submit">Save submission</button>
+          <button type="button" class="btn ghost" id="downloadCsv">Download CSV</button>
+          <button type="button" class="btn ghost" id="clearAll">Clear saved</button>
+        </div>
+        <div class="note">Submissions are stored only in your browser. Use CSV download to share.</div>
+      </form>
+
+      <div id="status" style="margin-top:14px;color:var(--muted)"></div>
+    </div>
+  </div>
+
+<script>
+  // Helper
+  const storageKey = 'azhan_submissions_v1';
+
+  function loadSubmissions(){
+    try{ return JSON.parse(localStorage.getItem(storageKey) || '[]'); }
+    catch(e){ return []; }
+  }
+  function saveSubmissions(arr){ localStorage.setItem(storageKey, JSON.stringify(arr)); }
+
+  function escapeHtml(s){ return (s||'').toString().replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]); }
+
+  function renderPreview(){
+    const list = loadSubmissions().slice(0,6);
+    const tbody = document.getElementById('previewBody');
+    tbody.innerHTML = '';
+    if(list.length===0){
+      tbody.innerHTML = '<tr><td colspan="3" class="small">No submissions yet</td></tr>'; return;
+    }
+    list.forEach(s => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${escapeHtml(s.name)}</td><td>${escapeHtml(s.phone)}</td><td>${escapeHtml(s.email)}</td>`;
+      tbody.appendChild(tr);
+    });
+  }
+
+  document.getElementById('form').addEventListener('submit', handleSubmit);
+
+  function handleSubmit(e){
+    e.preventDefault();
+    const f = e.target;
+    const data = {
+      name: f.name.value.trim(),
+      phone: f.phone.value.trim(),
+      email: f.email.value.trim(),
+      age: f.age.value,
+      dob: f.dob.value,
+      gender: f.gender.value,
+      address: f.address.value.trim(),
+      college: f.college.value.trim(),
+      field: f.field.value.trim(),
+      note: f.note.value.trim(),
+      time: new Date().toISOString()
+    };
+    const arr = loadSubmissions();
+    arr.unshift(data);
+    saveSubmissions(arr.slice(0,500));
+    showStatus('Saved locally ✔');
+    renderPreview();
+    f.reset();
+  }
+
+  function showStatus(msg){
+    const el = document.getElementById('status');
+    el.textContent = msg;
+    setTimeout(()=>{ if(el.textContent === msg) el.textContent = ''; }, 3500);
+  }
+
+  document.getElementById('downloadCsv').addEventListener('click', ()=>{
+    const arr = loadSubmissions();
+    if(arr.length===0){ alert('No submissions to download'); return; }
+    const headers = ['name','phone','email','age','dob','gender','address','college','field','note','time'];
+    const rows = arr.map(r => headers.map(h => '"'+(r[h]||'').toString().replace(/"/g,'""')+'"').join(','));
+    const csv = [headers.join(','), ...rows].join('\n');
+    const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'submissions.csv'; document.body.appendChild(a); a.click();
+    setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); }, 500);
+  });
+
+  document.getElementById('clearAll').addEventListener('click', ()=>{
+    if(confirm('Clear all saved submissions from this browser?')){ localStorage.removeItem(storageKey); renderPreview(); showStatus('Cleared'); }
+  });
+
+  // Load on start
+  renderPreview();
+</script>
+</body>
+</html>
